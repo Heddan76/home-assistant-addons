@@ -1,0 +1,37 @@
+name: FTW Diagnostics
+version: "0.186.0-beta.1"
+slug: ftw-diagnostics
+boot: manual
+description: Plans and runs your battery, car charging and solar around electricity prices. Beta.
+url: https://github.com/Heddan76/home-assistant-addons/tree/ctek-diagnostics/ftw-diagnostics
+arch:
+  - amd64
+  - aarch64
+host_network: true
+ingress: true
+ingress_port: 18099
+# This app's own folder, mounted at /config: custom drivers go in its drivers
+# folder (run.sh). Samba and the file editors show it as addon_configs/<slug>,
+# and it is part of the app's backups.
+map:
+  - type: addon_config
+    read_only: false
+# Supervisor defaults panel_admin to true. Keep FTW restricted to HA admins.
+panel_icon: mdi:solar-power-variant
+panel_title: FTW Diagnostics
+# Supervisor tells the app about Home Assistant's MQTT broker (mqtt-service.sh).
+services:
+  - mqtt:want
+backup: cold
+timeout: 60
+environment:
+  FTW_HA_INGRESS: "1"
+  FTW_SELFUPDATE_ENABLED: "0"
+  FTW_BUNDLE: home_assistant_addon
+  FTW_BUNDLE_VERSION: "0.186.0-beta.1"
+  FTW_IMAGE_TAG: v0.186.0-beta.1
+# Supervisor pulls `image:` ({arch} filled in) tagged with `version:`. The pin
+# workflow builds, tests, signs and pushes that image from this folder's
+# Dockerfile before the pin merges (RELEASING.md), so a merged pin is still the
+# only way a new version reaches users. Without `image:`, Supervisor builds the
+# Dockerfile on the device instead.
