@@ -123,6 +123,20 @@ thereafter. Use local Settings for subsequent changes.
    protections, then restore its previous Start on boot and Watchdog
    settings. Preserve the private backup and original data.
 
+## Verified results
+
+- [GitHub Actions run 48597574665](https://github.com/Heddan76/home-assistant-addons/actions/runs/48597574665)
+  passed for add-on commit `1f41276d8d20058fd060af48c51d11ee8eb3555c`.
+  It passed the exact-version Go suites, shellcheck, the Linux amd64
+  add-on image build, and the isolated container's first start and restart.
+- [The initial run](https://github.com/Heddan76/home-assistant-addons/actions/runs/48596536594)
+  passed the Go suites and image build, then Core could not read the
+  copied fixture at startup. The rerun gave the seed the runtime UID/GID
+  and mode 0600 in a CI-only derived image.
+- The existing local Python WAL regression test and Git whitespace checks
+  passed. The native container check covered amd64. No aarch64 build,
+  Home Assistant installation, device connection or physical test ran.
+
 ## Open gates
 
 The lab network boundary cannot be assumed on HA's host network. Prefer
