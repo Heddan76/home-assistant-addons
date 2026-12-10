@@ -1,0 +1,32 @@
+# CI only. No physical meter, no dispatch, and no externally reachable charger.
+site:
+  name: Synthetic CTEK diagnostics
+setup:
+  measurement_only: true
+fuse:
+  max_amps: 16
+  phases: 3
+  voltage: 230
+app_link:
+  enabled: false
+nova:
+  enabled: false
+ocpp:
+  enabled: true
+  bind: 127.0.0.1
+  port: 8887
+  path: /
+  username: ci-controller
+  password: synthetic-ci-only
+  chargers:
+    - id: ci-ctek
+      password: synthetic-ci-charger-only
+loadpoints:
+  - id: outlet-one
+    driver_name: ci-ctek:1
+    max_charge_w: 4000
+  - id: outlet-two
+    driver_name: ci-ctek:2
+    max_charge_w: 4000
+state:
+  path: /data/state.db

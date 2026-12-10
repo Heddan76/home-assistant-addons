@@ -9,3 +9,8 @@ Verify exact-version startup and isolation of Cloud, app enrollment, Nova, web p
 Deliver a tested minimal setup, configuration checklist for manual entry, and exact HA update, validation and rollback instructions. Use GitHub Actions Linux/container tests if local Docker is unavailable. Test OCPP with simulated dual connectors and verify meter loss and fuse protections before physical testing. Original must remain untouched; diagnostic add-on remains stopped until operator approval, original stopped and automatic restart disabled. Never run both controllers simultaneously. Do not deploy from Codex.
 
 Commit to ctek-diagnostics, document tests, limitations and blockers in TASK-01B-result.md. Update PROJECT.md stage status. No OCPP control changes in this task. If isolation or safe control cannot be verified, stop before enabling live operation.
+
+## Status
+
+Synthetic lab and manual checklist delivered. Physical operation remains
+blocked. See [TASK-01B-result.md](TASK-01B-result.md).

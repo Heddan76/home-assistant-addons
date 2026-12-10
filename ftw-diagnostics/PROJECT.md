@@ -6,7 +6,7 @@ Repositories: Heddan76/ftw and Heddan76/home-assistant-addons, both branch ctek-
 
 ## Stages
 1. Baseline core build and separate local HA add-on: completed; installed but not started.
-2. Safe configuration import: current task, see TASK-01-import.md.
+2. Configuration preparation: Task 01 import blocked. Task 01B provides an isolated synthetic lab. Physical operation is blocked pending isolation and coordination verification.
 3. Verify baseline against original installation.
 4. Add narrowly scoped OCPP diagnostics: raw sanitized request/response, GetCompositeSchedule, controlled profile clearing and RemoteStartTransaction investigation. Do not change normal control without evidence and approval.
 5. Document findings and propose upstream fix if warranted.
@@ -22,3 +22,7 @@ Never run both controllers simultaneously. Preserve original installation and fu
 The import remains blocked at the identity isolation check. The
 [Task 01 result](TASK-01-result.md) records the exact-version source review,
 synthetic WAL check and conditions for resuming. Stage 3 remains pending.
+
+Task 01B replaces the import approach for diagnostics. See the
+[synthetic setup and handoff](TASK-01B-result.md). The existing add-on stays
+stopped. Stage 3 remains pending.
