@@ -53,6 +53,15 @@ discharging. Its aggregate time resolution cannot establish
 instantaneous phase headroom or controller ownership. It did not capture
 material PV production, and no controller handover was performed.
 
+**Operator-confirmed fallback.** Ferroamp operates independently when the
+original FTW controller is unavailable. The operator reports that the
+impact is loss of FTW's optimized battery charging and discharging and
+the associated savings. Continued Ferroamp operation can therefore be
+assumed for planning the review. This is operator evidence. No live
+handover or test of autonomous battery and PV response was performed.
+The diagnostic charger budget must still allow for actual grid draw
+and changing PV without assuming battery discharge support.
+
 **Independent paths remain open.** HA lists enabled Ferroamp automations
 whose configured actions write operating selections, setpoints and
 apply buttons. The inspected sequences had no configured automatic
