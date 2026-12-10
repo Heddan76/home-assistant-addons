@@ -26,3 +26,7 @@ synthetic WAL check and conditions for resuming. Stage 3 remains pending.
 Task 01B replaces the import approach for diagnostics. See the
 [synthetic setup and handoff](TASK-01B-result.md). The existing add-on stays
 stopped. Stage 3 remains pending.
+
+The [read-only HA host review](HA-HOST-VERIFICATION.md) confirmed host
+networking and identified independent control paths. Effective network
+isolation and electrical coordination remain unverified.
