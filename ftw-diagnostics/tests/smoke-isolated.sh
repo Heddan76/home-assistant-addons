@@ -14,9 +14,13 @@ cleanup() {
 }
 trap cleanup EXIT
 
-container=$(docker create --network none ftw-diagnostic-lab)
+# This derived image is local to the job and is never published.
+docker build -t ftw-diagnostic-lab-seeded -f - "$here/fixtures" <<'DOCKERFILE'
+FROM ftw-diagnostic-lab
+COPY --chown=100:101 --chmod=0600 minimal-synthetic.yaml /data/config.yaml
+DOCKERFILE
+container=$(docker create --network none ftw-diagnostic-lab-seeded)
 test "$(docker inspect --format '{{.HostConfig.NetworkMode}}' "$container")" = none
-docker cp "$here/fixtures/minimal-synthetic.yaml" "$container:/data/config.yaml"
 
 wait_for_core() {
   local health
