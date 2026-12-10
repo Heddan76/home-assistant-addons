@@ -62,6 +62,21 @@ handover or test of autonomous battery and PV response was performed.
 The diagnostic charger budget must still allow for actual grid draw
 and changing PV without assuming battery discharge support.
 
+**Operator-confirmed charger load balancing.** Ferroamp and CTEK manage
+load balancing directly over MQTT/ExtAPI, independently of FTW, as
+reported by the operator. Treat this as an existing protection layer.
+Preserve that connection and review how its current cap interacts with
+an FTW OCPP profile before live operation. No live coexistence or
+failover test was performed during this review.
+
+**Fuse setting discrepancy.** A read of the original FTW configuration
+returned a shared fuse setting above the physical main-fuse rating
+reported by the operator. The numerical values stay in the private
+handoff. Verify the as-built rating and reconcile the configured limit
+before using those settings for any live diagnostic run. Do not copy
+the higher setting into diagnostics. Available headroom should be
+evaluated per phase with concurrent loads.
+
 **Independent paths remain open.** HA lists enabled Ferroamp automations
 whose configured actions write operating selections, setpoints and
 apply buttons. The inspected sequences had no configured automatic
