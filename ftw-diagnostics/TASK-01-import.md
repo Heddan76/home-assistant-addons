@@ -1,6 +1,6 @@
 # Task 01 — One-time configuration import
 
-Status: ready for Codex. Read PROJECT.md first.
+Status: blocked at the identity isolation check. See [TASK-01-result.md](TASK-01-result.md).
 
 Implement and test a safe one-time import into the existing ftw-diagnostics local HA add-on. Review exact core tag v0.186.0-beta.1, not just current upstream. Original runs; diagnostic add-on installed but never started, manual boot, watchdog disabled. Both use host networking. Do not deploy or start either.
 

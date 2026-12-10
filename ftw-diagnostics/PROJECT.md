@@ -16,3 +16,9 @@ CTEK reports connectors 0, 1, 2; 0 is station, not an outlet. Aggregate entry re
 
 ## Safety and collaboration
 Never run both controllers simultaneously. Preserve original installation and fuse protections. No real credentials, household data, private logs, databases or backup files in public repositories. Use synthetic fixtures. Do not deploy or operate equipment from Codex. Record tests, assumptions, blockers and configuration changes separately from source changes. Review upstream changes before proposing a PR. Update task status and handoff notes after each stage. Only implement current stage.
+
+## Stage 2 handoff
+
+The import remains blocked at the identity isolation check. The
+[Task 01 result](TASK-01-result.md) records the exact-version source review,
+synthetic WAL check and conditions for resuming. Stage 3 remains pending.
