@@ -1,0 +1,18 @@
+# FTW CTEK diagnostics project
+
+Goal: diagnose why CTEK CC2 dual-outlet charging fails with FTW OCPP despite accepted charging profiles. Preserve upstream behavior until evidence identifies a defect.
+
+Repositories: Heddan76/ftw and Heddan76/home-assistant-addons, both branch ctek-diagnostics. Upstream core baseline v0.186.0-beta.1. Keep upstream default branches clean. Work in small tested commits.
+
+## Stages
+1. Baseline core build and separate local HA add-on: completed; installed but not started.
+2. Safe configuration import: current task, see TASK-01-import.md.
+3. Verify baseline against original installation.
+4. Add narrowly scoped OCPP diagnostics: raw sanitized request/response, GetCompositeSchedule, controlled profile clearing and RemoteStartTransaction investigation. Do not change normal control without evidence and approval.
+5. Document findings and propose upstream fix if warranted.
+
+## Evidence
+CTEK reports connectors 0, 1, 2; 0 is station, not an outlet. Aggregate entry removed. Connector 1 alternates Preparing and Available, with accepted TxDefaultProfile limits including 15.94 A. Fuse clamp sometimes returns zero. Reboot, 10 s MeterValues interval, unplugging other EV, removing aggregate entry, raising charger maximum and trying another car did not resolve failure. Exact root cause remains unverified. Upstream PR srcfl/ftw#2223 is merged.
+
+## Safety and collaboration
+Never run both controllers simultaneously. Preserve original installation and fuse protections. No real credentials, household data, private logs, databases or backup files in public repositories. Use synthetic fixtures. Do not deploy or operate equipment from Codex. Record tests, assumptions, blockers and configuration changes separately from source changes. Review upstream changes before proposing a PR. Update task status and handoff notes after each stage. Only implement current stage.
