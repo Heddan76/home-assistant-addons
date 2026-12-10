@@ -30,3 +30,7 @@ stopped. Stage 3 remains pending.
 The [read-only HA host review](HA-HOST-VERIFICATION.md) confirmed host
 networking and identified independent control paths. Effective network
 isolation and electrical coordination remain unverified.
+
+The [offline CTEK coexistence follow-up](CTEK-COEXISTENCE.md) documents
+the exact outlet profiles, a synthetic 35 A phase-ceiling model and the
+remaining host policy and firmware evidence.
