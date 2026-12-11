@@ -43,6 +43,6 @@ jobs:
           shellcheck ftw-diagnostics/run.sh ftw-diagnostics/healthcheck.sh ftw-diagnostics/mqtt-service.sh
           VERSION=v0.186.0-beta.1 CANDIDATE_TAG=v0.186.0-beta.1 bash core/scripts/build-core.sh linux amd64 "$RUNNER_TEMP/ftw-bin"
           python3 core/scripts/package-linux.py amd64 --binaries "$RUNNER_TEMP/ftw-bin" --output ftw-diagnostics/packages
-          docker build --build-arg BUILD_ARCH=amd64 --build-arg BUILD_VERSION=0.186.0-beta.1 -t ftw-diagnostic-lab ftw-diagnostics
+          docker build --build-arg BUILD_ARCH=amd64 --build-arg BUILD_VERSION=0.186.0-beta.1 --build-arg FTW_VERSION=v0.186.0-beta.1 -t ftw-diagnostic-lab ftw-diagnostics
       - name: Start and restart on a network with loopback only
         run: bash ftw-diagnostics/tests/smoke-isolated.sh
